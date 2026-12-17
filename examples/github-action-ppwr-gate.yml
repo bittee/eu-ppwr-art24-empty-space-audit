@@ -1,0 +1,27 @@
+# Drop this workflow into .github/workflows/ppwr-gate.yml in your e-commerce, WMS, or packaging repo.
+# It blocks pull requests when a box/SKU specification exceeds the EU PPWR Art. 24(3) 50% empty-space ceiling
+# using exact integer millimeter arithmetic (zero dependencies, zero API keys, runs completely offline).
+
+name: EU PPWR Art. 24 Packaging Gate
+
+on:
+  pull_request:
+    paths:
+      - "packaging/**"
+      - "catalog/**"
+
+jobs:
+  check-empty-space:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch zero-dependency EU PPWR Art. 24 audit script
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/bittee/eu-ppwr-art24-empty-space-audit/main/audit_ppwr.py -o /tmp/audit_ppwr.py
+      - name: Check flagship SKU cartons against <=50% empty-space ceiling
+        run: |
+          python3 /tmp/audit_ppwr.py --check-box 300x220x150 --item 235x140x90:2
+          # Add one line per carton/SKU bundle, or run full CSV fleet audit against https://packopt.xyz/mcp

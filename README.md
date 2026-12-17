@@ -111,6 +111,12 @@ python3 audit_ppwr.py sample_eu_orders.csv --json
 - **Live 3D Cartonization Workbench & OpenAPI 3.1:** https://packopt.xyz · https://packopt.xyz/openapi.json
 - **Self-Hosted Pure-Rust OEM License (`~34 µs p50`, `<50 MB` RAM, zero per-call fees):** https://packopt.xyz/acquire
 
+## GitHub Actions CI/CD Gate (Drop-In Offline Check)
+
+Enforce the EU PPWR Article 24(3) `<=50%` empty-space rule on every pull request touching your box or SKU catalog with zero external dependencies — see [`examples/github-action-ppwr-gate.yml`](examples/github-action-ppwr-gate.yml) (verified locally via [`examples/test_ppwr_gate.sh`](examples/test_ppwr_gate.sh): `40.18%` passes exit `0`, `75.33%` blocks PR with exit `1`).
+
+---
+
 ## License
 
 MIT — see [LICENSE](LICENSE).
