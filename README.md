@@ -24,7 +24,18 @@ Rounding floats to 1 decimal place (`50.04% -> 50.0%`) can silently pass non-com
 
 ---
 
-## Quick Start (Zero Dependencies)
+## Quick Start (1-Line `uvx` / `pip` or Clone — Zero Dependencies)
+
+```bash
+# Run immediately via uvx (no clone required)
+uvx --from git+https://github.com/bittee/eu-ppwr-art24-empty-space-audit.git packopt-ppwr --demo-single
+
+# Or install globally with pip
+pip install git+https://github.com/bittee/eu-ppwr-art24-empty-space-audit.git
+packopt-ppwr --offline-gate --box 350x250x180 --items 180x120x90x2,120x80x70x1
+```
+
+Or clone to run with the bundled 15-order EU CSV:
 
 ```bash
 git clone https://github.com/bittee/eu-ppwr-art24-empty-space-audit.git
